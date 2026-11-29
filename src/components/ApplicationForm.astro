@@ -1,0 +1,1193 @@
+---
+const indianStates = [
+  'Andhra Pradesh',
+  'Arunachal Pradesh',
+  'Assam',
+  'Bihar',
+  'Chhattisgarh',
+  'Goa',
+  'Gujarat',
+  'Haryana',
+  'Himachal Pradesh',
+  'Jharkhand',
+  'Karnataka',
+  'Kerala',
+  'Madhya Pradesh',
+  'Maharashtra',
+  'Manipur',
+  'Meghalaya',
+  'Mizoram',
+  'Nagaland',
+  'Odisha',
+  'Punjab',
+  'Rajasthan',
+  'Sikkim',
+  'Tamil Nadu',
+  'Telangana',
+  'Tripura',
+  'Uttar Pradesh',
+  'Uttarakhand',
+  'West Bengal',
+  'Andaman and Nicobar Islands',
+  'Chandigarh',
+  'Dadra and Nagar Haveli and Daman and Diu',
+  'Delhi',
+  'Jammu and Kashmir',
+  'Ladakh',
+  'Lakshadweep',
+  'Puducherry',
+];
+
+const graduationOptions = [
+  '1st Year Undergraduate',
+  '2nd Year Undergraduate',
+  '3rd Year Undergraduate',
+  '4th / Final Year Undergraduate',
+  'Postgraduate (1st Year)',
+  'Postgraduate (2nd Year)',
+  'Graduated (2025 / 2026)',
+  'Working Professional',
+];
+
+const educationFields = [
+  'Engineering & Technology',
+  'Science & Mathematics',
+  'Commerce, Finance & Management',
+  'Arts, Humanities & Social Sciences',
+  'Medicine, Health & Life Sciences',
+  'Law & Public Policy',
+  'Design, Media & Communication',
+  'Education & Teaching',
+  'Other',
+];
+---
+
+<div class="form-card" id="application-card">
+  <div class="form-tabs" role="tablist" aria-label="Application type">
+    <button
+      type="button"
+      role="tab"
+      id="tab-participant"
+      aria-selected="true"
+      aria-controls="panel-participant"
+      class="form-tab is-active"
+    >
+      Participant Application
+    </button>
+    <button
+      type="button"
+      role="tab"
+      id="tab-college"
+      aria-selected="false"
+      aria-controls="panel-college"
+      class="form-tab"
+    >
+      College Application
+    </button>
+  </div>
+
+  <!-- Participant Application Interest Form -->
+  <form id="panel-participant" role="tabpanel" aria-labelledby="tab-participant" class="app-form" novalidate>
+    <div class="form-head">
+      <h2>Participant Application Interest Form</h2>
+      <p>Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+    </div>
+
+    <div class="field-grid">
+      <label class="field field--full">
+        <span class="field__label">Full name <abbr title="Required">*</abbr></span>
+        <input name="fullName" type="text" required autocomplete="name" placeholder="e.g. Ananya Sharma" />
+      </label>
+
+      <label class="field">
+        <span class="field__label">Age <abbr title="Required">*</abbr></span>
+        <input name="age" type="number" min="18" max="99" required inputmode="numeric" placeholder="18+" />
+      </label>
+
+      <div class="field" data-phone-field>
+        <label class="field__label" for="p-mobile">
+          Phone number <abbr title="Required">*</abbr>
+        </label>
+        <div class="phone-wrap">
+          <span class="phone-prefix" aria-hidden="true">+91</span>
+          <input
+            id="p-mobile"
+            name="mobile"
+            type="tel"
+            inputmode="numeric"
+            maxlength="10"
+            pattern="[6-9][0-9]{9}"
+            required
+            autocomplete="tel-national"
+            placeholder="10-digit mobile"
+          />
+        </div>
+      </div>
+
+      <div class="field field--full" data-email-field>
+        <label class="field__label" for="p-email">
+          Email address <abbr title="Required">*</abbr>
+        </label>
+        <input
+          id="p-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="you@example.com"
+        />
+      </div>
+
+      <div class="field city-field" data-city-group="p">
+        <label class="field__label" for="p-city">
+          City <abbr title="Required">*</abbr>
+        </label>
+        <input
+          id="p-city"
+          name="city"
+          type="text"
+          required
+          autocomplete="off"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="p-city-list"
+          placeholder="Type city name…"
+        />
+        <ul id="p-city-list" class="city-list" role="listbox" hidden></ul>
+      </div>
+
+      <label class="field">
+        <span class="field__label">State / Union Territory <abbr title="Required">*</abbr></span>
+        <select id="p-state" name="state" required>
+          <option value="">Select state or UT</option>
+          {indianStates.map((st) => <option value={st}>{st}</option>)}
+        </select>
+      </label>
+
+      <div class="field field--full college-field" data-college-group="p">
+        <label class="field__label" for="p-college">
+          College / Institution <abbr title="Required">*</abbr>
+        </label>
+        <input
+          id="p-college"
+          name="organisation"
+          type="text"
+          required
+          autocomplete="off"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="p-college-list"
+          placeholder="Start typing college or university name…"
+        />
+        <ul id="p-college-list" class="city-list college-list" role="listbox" hidden></ul>
+      </div>
+
+      <label class="field">
+        <span class="field__label">Year / Graduation status <abbr title="Required">*</abbr></span>
+        <select name="graduationYear" required>
+          <option value="">Select year or status</option>
+          {graduationOptions.map((opt) => <option value={opt}>{opt}</option>)}
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Education field <abbr title="Required">*</abbr></span>
+        <select name="educationField" required>
+          <option value="">Select field of study</option>
+          {educationFields.map((field) => <option value={field}>{field}</option>)}
+        </select>
+      </label>
+    </div>
+
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <label class="consent">
+      <input type="checkbox" name="consent" required />
+      <span>
+        I consent to The Art of Living storing and processing my details to follow up on my internship interest, as described in the{' '}
+        <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>. <abbr title="Required">*</abbr>
+      </span>
+    </label>
+
+    <p class="form-error" data-form-error role="alert" aria-live="polite"></p>
+
+    <button class="btn btn--primary submit-btn" type="button" disabled aria-disabled="true">
+      Registration Opening Soon
+    </button>
+  </form>
+
+  <!-- College Partnership / Campus Application Form -->
+  <form id="panel-college" role="tabpanel" aria-labelledby="tab-college" class="app-form" hidden novalidate>
+    <div class="form-head">
+      <h2>College Application Form</h2>
+      <p>For universities and colleges nominating student cohorts. Fields marked <span aria-hidden="true">*</span> are required.</p>
+    </div>
+
+    <div class="field-grid">
+      <div class="field field--full college-field" data-college-group="c">
+        <label class="field__label" for="c-college">
+          College / University name <abbr title="Required">*</abbr>
+        </label>
+        <input
+          id="c-college"
+          name="collegeName"
+          type="text"
+          required
+          autocomplete="off"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="c-college-list"
+          placeholder="Start typing college or university name…"
+        />
+        <ul id="c-college-list" class="city-list college-list" role="listbox" hidden></ul>
+      </div>
+
+      <div class="field city-field" data-city-group="c">
+        <label class="field__label" for="c-city">
+          City <abbr title="Required">*</abbr>
+        </label>
+        <input
+          id="c-city"
+          name="city"
+          type="text"
+          required
+          autocomplete="off"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="c-city-list"
+          placeholder="Type city name…"
+        />
+        <ul id="c-city-list" class="city-list" role="listbox" hidden></ul>
+      </div>
+
+      <label class="field">
+        <span class="field__label">State / Union Territory <abbr title="Required">*</abbr></span>
+        <select id="c-state" name="state" required>
+          <option value="">Select state or UT</option>
+          {indianStates.map((st) => <option value={st}>{st}</option>)}
+        </select>
+      </label>
+
+      <div class="field field--full" data-email-field>
+        <label class="field__label" for="c-email">
+          Official email address <abbr title="Required">*</abbr>
+        </label>
+        <input
+          id="c-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="placement@college.edu.in"
+        />
+      </div>
+    </div>
+
+    <fieldset class="group">
+      <legend>Point of Contact (POC)</legend>
+      <div class="field-grid">
+        <label class="field">
+          <span class="field__label">POC Name <abbr title="Required">*</abbr></span>
+          <input name="pocName" type="text" required placeholder="Faculty or coordinator name" />
+        </label>
+
+        <div class="field" data-phone-field>
+          <label class="field__label" for="c-mobile">
+            POC Contact <abbr title="Required">*</abbr>
+          </label>
+          <div class="phone-wrap">
+            <span class="phone-prefix" aria-hidden="true">+91</span>
+            <input
+              id="c-mobile"
+              name="pocContact"
+              type="tel"
+              inputmode="numeric"
+              maxlength="10"
+              pattern="[6-9][0-9]{9}"
+              required
+              autocomplete="tel-national"
+              placeholder="10-digit mobile"
+            />
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <label class="consent">
+      <input type="checkbox" name="consent" required />
+      <span>
+        I consent to The Art of Living storing and processing these institutional details to follow up on this application, as described in the{' '}
+        <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>. <abbr title="Required">*</abbr>
+      </span>
+    </label>
+
+    <p class="form-error" data-form-error role="alert" aria-live="polite"></p>
+
+    <button class="btn btn--primary submit-btn" type="button" disabled aria-disabled="true">
+      Registration Opening Soon
+    </button>
+  </form>
+
+  <!-- Automated Confirmation Message -->
+  <div id="form-success" class="success-panel" hidden>
+    <div class="success-panel__icon" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+    <h2 id="success-title" tabindex="-1">Thank You for Applying</h2>
+    <p class="success-panel__lede" id="success-lede">
+      We have received your application for The Art of Living International Internship Programme and will get back to you with the detailed form shortly.
+    </p>
+
+    <ol class="next-steps">
+      <li>
+        <span class="next-steps__num is-done" aria-hidden="true">1</span>
+        <div>
+          <strong>Interest recorded</strong>
+          <span>Your details have been received by our internship team.</span>
+        </div>
+      </li>
+      <li>
+        <span class="next-steps__num" aria-hidden="true">2</span>
+        <div>
+          <strong>Detailed form sent shortly</strong>
+          <span>We will reach out via email and +91 phone with the detailed application form and next steps.</span>
+        </div>
+      </li>
+    </ol>
+
+    <div class="success-panel__actions">
+      <button type="button" class="btn btn--secondary" id="share-btn">
+        Share Programme Link
+      </button>
+      <span class="share-status" id="share-status" role="status"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { INDIAN_COLLEGES } from '../data/indianColleges';
+
+  const CITY_STATE_MAP: Array<[string, string]> = [
+    ['Bengaluru', 'Karnataka'], ['Bangalore', 'Karnataka'], ['Mysuru', 'Karnataka'], ['Mangaluru', 'Karnataka'],
+    ['Hubballi', 'Karnataka'], ['Belagavi', 'Karnataka'], ['Udupi', 'Karnataka'], ['Shivamogga', 'Karnataka'],
+    ['Mumbai', 'Maharashtra'], ['Pune', 'Maharashtra'], ['Nagpur', 'Maharashtra'], ['Nashik', 'Maharashtra'],
+    ['Thane', 'Maharashtra'], ['Navi Mumbai', 'Maharashtra'], ['Aurangabad', 'Maharashtra'], ['Kolhapur', 'Maharashtra'],
+    ['Solapur', 'Maharashtra'], ['Amravati', 'Maharashtra'],
+    ['New Delhi', 'Delhi'], ['Delhi', 'Delhi'],
+    ['Hyderabad', 'Telangana'], ['Warangal', 'Telangana'], ['Nizamabad', 'Telangana'], ['Karimnagar', 'Telangana'],
+    ['Chennai', 'Tamil Nadu'], ['Coimbatore', 'Tamil Nadu'], ['Madurai', 'Tamil Nadu'], ['Tiruchirappalli', 'Tamil Nadu'],
+    ['Salem', 'Tamil Nadu'], ['Vellore', 'Tamil Nadu'], ['Erode', 'Tamil Nadu'], ['Thanjavur', 'Tamil Nadu'],
+    ['Kolkata', 'West Bengal'], ['Howrah', 'West Bengal'], ['Siliguri', 'West Bengal'], ['Durgapur', 'West Bengal'],
+    ['Asansol', 'West Bengal'], ['Darjeeling', 'West Bengal'],
+    ['Ahmedabad', 'Gujarat'], ['Surat', 'Gujarat'], ['Vadodara', 'Gujarat'], ['Rajkot', 'Gujarat'],
+    ['Gandhinagar', 'Gujarat'], ['Bhavnagar', 'Gujarat'], ['Jamnagar', 'Gujarat'],
+    ['Jaipur', 'Rajasthan'], ['Udaipur', 'Rajasthan'], ['Jodhpur', 'Rajasthan'], ['Kota', 'Rajasthan'],
+    ['Ajmer', 'Rajasthan'], ['Bikaner', 'Rajasthan'],
+    ['Lucknow', 'Uttar Pradesh'], ['Kanpur', 'Uttar Pradesh'], ['Noida', 'Uttar Pradesh'], ['Greater Noida', 'Uttar Pradesh'],
+    ['Ghaziabad', 'Uttar Pradesh'], ['Varanasi', 'Uttar Pradesh'], ['Prayagraj', 'Uttar Pradesh'], ['Agra', 'Uttar Pradesh'],
+    ['Meerut', 'Uttar Pradesh'], ['Gorakhpur', 'Uttar Pradesh'], ['Ayodhya', 'Uttar Pradesh'], ['Mathura', 'Uttar Pradesh'],
+    ['Gurugram', 'Haryana'], ['Gurgaon', 'Haryana'], ['Faridabad', 'Haryana'], ['Panipat', 'Haryana'],
+    ['Karnal', 'Haryana'], ['Ambala', 'Haryana'], ['Rohtak', 'Haryana'], ['Hisar', 'Haryana'],
+    ['Chandigarh', 'Chandigarh'],
+    ['Kochi', 'Kerala'], ['Thiruvananthapuram', 'Kerala'], ['Kozhikode', 'Kerala'], ['Thrissur', 'Kerala'],
+    ['Kollam', 'Kerala'], ['Kannur', 'Kerala'], ['Palakkad', 'Kerala'],
+    ['Indore', 'Madhya Pradesh'], ['Bhopal', 'Madhya Pradesh'], ['Gwalior', 'Madhya Pradesh'], ['Jabalpur', 'Madhya Pradesh'],
+    ['Ujjain', 'Madhya Pradesh'],
+    ['Patna', 'Bihar'], ['Gaya', 'Bihar'], ['Muzaffarpur', 'Bihar'], ['Bhagalpur', 'Bihar'],
+    ['Bhubaneswar', 'Odisha'], ['Cuttack', 'Odisha'], ['Rourkela', 'Odisha'], ['Puri', 'Odisha'],
+    ['Visakhapatnam', 'Andhra Pradesh'], ['Vijayawada', 'Andhra Pradesh'], ['Tirupati', 'Andhra Pradesh'],
+    ['Guntur', 'Andhra Pradesh'], ['Rajahmundry', 'Andhra Pradesh'], ['Kakinada', 'Andhra Pradesh'],
+    ['Amritsar', 'Punjab'], ['Ludhiana', 'Punjab'], ['Jalandhar', 'Punjab'], ['Patiala', 'Punjab'], ['Mohali', 'Punjab'],
+    ['Dehradun', 'Uttarakhand'], ['Haridwar', 'Uttarakhand'], ['Rishikesh', 'Uttarakhand'], ['Haldwani', 'Uttarakhand'],
+    ['Shimla', 'Himachal Pradesh'], ['Dharamshala', 'Himachal Pradesh'], ['Manali', 'Himachal Pradesh'], ['Solan', 'Himachal Pradesh'],
+    ['Guwahati', 'Assam'], ['Silchar', 'Assam'], ['Dibrugarh', 'Assam'], ['Jorhat', 'Assam'],
+    ['Ranchi', 'Jharkhand'], ['Jamshedpur', 'Jharkhand'], ['Dhanbad', 'Jharkhand'], ['Bokaro', 'Jharkhand'],
+    ['Raipur', 'Chhattisgarh'], ['Bhilai', 'Chhattisgarh'], ['Bilaspur', 'Chhattisgarh'],
+    ['Panaji', 'Goa'], ['Margao', 'Goa'], ['Vasco da Gama', 'Goa'],
+    ['Srinagar', 'Jammu and Kashmir'], ['Jammu', 'Jammu and Kashmir'],
+    ['Leh', 'Ladakh'],
+    ['Puducherry', 'Puducherry'],
+    ['Agartala', 'Tripura'],
+    ['Imphal', 'Manipur'],
+    ['Shillong', 'Meghalaya'],
+    ['Aizawl', 'Mizoram'],
+    ['Kohima', 'Nagaland'],
+    ['Gangtok', 'Sikkim'],
+    ['Itanagar', 'Arunachal Pradesh'],
+    ['Port Blair', 'Andaman and Nicobar Islands'],
+  ];
+
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const MOBILE_RE = /^[6-9]\d{9}$/;
+
+  const tabParticipant = document.getElementById('tab-participant');
+  const tabCollege = document.getElementById('tab-college');
+  const formParticipant = document.getElementById('panel-participant') as HTMLFormElement | null;
+  const formCollege = document.getElementById('panel-college') as HTMLFormElement | null;
+  const tabsBar = document.querySelector('.form-tabs') as HTMLElement | null;
+  const successPanel = document.getElementById('form-success') as HTMLElement | null;
+  const successTitle = document.getElementById('success-title') as HTMLElement | null;
+  const shareBtn = document.getElementById('share-btn') as HTMLButtonElement | null;
+  const shareStatus = document.getElementById('share-status') as HTMLElement | null;
+
+  const setFieldError = (container: Element | null, message: string | null) => {
+    if (!container) return;
+    if (message) {
+      container.classList.add('is-invalid');
+      container.setAttribute('data-err', message);
+    } else {
+      container.classList.remove('is-invalid');
+      container.removeAttribute('data-err');
+    }
+  };
+
+  // Tab switching
+  const activateTab = (which: 'participant' | 'college') => {
+    const isP = which === 'participant';
+    tabParticipant?.classList.toggle('is-active', isP);
+    tabCollege?.classList.toggle('is-active', !isP);
+    tabParticipant?.setAttribute('aria-selected', String(isP));
+    tabCollege?.setAttribute('aria-selected', String(!isP));
+    if (formParticipant) formParticipant.hidden = !isP;
+    if (formCollege) formCollege.hidden = isP;
+  };
+
+  tabParticipant?.addEventListener('click', () => activateTab('participant'));
+  tabCollege?.addEventListener('click', () => activateTab('college'));
+
+  // Wire up +91 10-digit phone, strict email, and city->state auto-fill on both forms
+  const wireFormBehaviors = (form: HTMLFormElement) => {
+    const phoneField = form.querySelector('[data-phone-field]') as HTMLElement | null;
+    const phoneInput = phoneField?.querySelector('input') as HTMLInputElement | null;
+    const emailField = form.querySelector('[data-email-field]') as HTMLElement | null;
+    const emailInput = emailField?.querySelector('input') as HTMLInputElement | null;
+    const cityGroup = form.querySelector('.city-field') as HTMLElement | null;
+    const cityInput = cityGroup?.querySelector('input') as HTMLInputElement | null;
+    const cityList = cityGroup?.querySelector('.city-list') as HTMLUListElement | null;
+    const stateSelect = form.querySelector('select[name="state"]') as HTMLSelectElement | null;
+
+    if (phoneInput && phoneField) {
+      phoneInput.addEventListener('input', () => {
+        let digits = phoneInput.value.replace(/\D/g, '');
+        if (digits.length > 10 && digits.startsWith('91')) digits = digits.slice(2);
+        if (digits.length > 10 && digits.startsWith('0')) digits = digits.slice(1);
+        phoneInput.value = digits.slice(0, 10);
+        if (phoneField.classList.contains('is-invalid') && MOBILE_RE.test(phoneInput.value)) {
+          setFieldError(phoneField, null);
+        }
+      });
+      phoneInput.addEventListener('blur', () => {
+        const v = phoneInput.value.trim();
+        setFieldError(phoneField, v && !MOBILE_RE.test(v) ? 'Enter a valid 10-digit Indian mobile number.' : null);
+      });
+    }
+
+    if (emailInput && emailField) {
+      emailInput.addEventListener('input', () => {
+        if (emailField.classList.contains('is-invalid') && EMAIL_RE.test(emailInput.value.trim())) {
+          setFieldError(emailField, null);
+        }
+      });
+      emailInput.addEventListener('blur', () => {
+        const v = emailInput.value.trim();
+        setFieldError(emailField, v && !EMAIL_RE.test(v) ? 'Enter a valid email address (e.g. name@domain.com).' : null);
+      });
+    }
+
+    if (cityInput && cityList && stateSelect) {
+      const closeList = () => {
+        cityList.hidden = true;
+        cityInput.setAttribute('aria-expanded', 'false');
+      };
+
+      cityInput.addEventListener('input', () => {
+        const q = cityInput.value.trim().toLowerCase();
+        if (!q) {
+          cityList.replaceChildren();
+          closeList();
+          return;
+        }
+        const exact = CITY_STATE_MAP.find(([c]) => c.toLowerCase() === q);
+        if (exact) stateSelect.value = exact[1];
+
+        const matches = CITY_STATE_MAP.filter(([c]) => c.toLowerCase().startsWith(q))
+          .concat(CITY_STATE_MAP.filter(([c]) => !c.toLowerCase().startsWith(q) && c.toLowerCase().includes(q)))
+          .slice(0, 6);
+
+        if (matches.length === 0) {
+          cityList.replaceChildren();
+          closeList();
+          return;
+        }
+
+        cityList.replaceChildren(
+          ...matches.map(([city, state]) => {
+            const li = document.createElement('li');
+            li.role = 'option';
+            li.className = 'city-list__item';
+            li.innerHTML = `<span class="city-list__name">${city}</span><span class="city-list__state">${state}</span>`;
+            li.addEventListener('mousedown', (e) => {
+              e.preventDefault();
+              cityInput.value = city;
+              stateSelect.value = state;
+              closeList();
+            });
+            return li;
+          })
+        );
+        cityList.hidden = false;
+        cityInput.setAttribute('aria-expanded', 'true');
+      });
+
+      cityInput.addEventListener('blur', () => setTimeout(closeList, 140));
+    }
+
+    const collegeGroup = form.querySelector('.college-field') as HTMLElement | null;
+    const collegeInput = collegeGroup?.querySelector('input') as HTMLInputElement | null;
+    const collegeList = collegeGroup?.querySelector('.college-list') as HTMLUListElement | null;
+
+    if (collegeInput && collegeList) {
+      const closeCollegeList = () => {
+        collegeList.hidden = true;
+        collegeInput.setAttribute('aria-expanded', 'false');
+      };
+
+      const renderColleges = () => {
+        const q = collegeInput.value.trim().toLowerCase();
+        const selectedState = stateSelect?.value || '';
+
+        let matches = INDIAN_COLLEGES;
+        if (q) {
+          const starts: typeof INDIAN_COLLEGES = [];
+          const contains: typeof INDIAN_COLLEGES = [];
+          for (const entry of INDIAN_COLLEGES) {
+            const [name, city, state, aliases = ''] = entry;
+            const hay = `${name} ${aliases} ${city} ${state}`.toLowerCase();
+            if (!hay.includes(q)) continue;
+            if (name.toLowerCase().startsWith(q) || aliases.toLowerCase().startsWith(q)) {
+              starts.push(entry);
+            } else {
+              contains.push(entry);
+            }
+          }
+          matches = starts.concat(contains);
+        } else if (selectedState) {
+          matches = INDIAN_COLLEGES.filter(([, , state]) => state === selectedState);
+        } else {
+          collegeList.replaceChildren();
+          closeCollegeList();
+          return;
+        }
+
+        if (selectedState && q) {
+          matches = matches
+            .filter(([, , state]) => state === selectedState)
+            .concat(matches.filter(([, , state]) => state !== selectedState));
+        }
+
+        const top = matches.slice(0, 7);
+        if (top.length === 0) {
+          collegeList.replaceChildren();
+          closeCollegeList();
+          return;
+        }
+
+        collegeList.replaceChildren(
+          ...top.map(([name, city, state]) => {
+            const li = document.createElement('li');
+            li.role = 'option';
+            li.className = 'city-list__item';
+            li.innerHTML = `<span class="city-list__name">${name}</span><span class="city-list__state">${city}, ${state}</span>`;
+            li.addEventListener('mousedown', (e) => {
+              e.preventDefault();
+              collegeInput.value = name;
+              if (cityInput && !cityInput.value.trim()) cityInput.value = city;
+              if (stateSelect && !stateSelect.value) stateSelect.value = state;
+              closeCollegeList();
+            });
+            return li;
+          })
+        );
+        collegeList.hidden = false;
+        collegeInput.setAttribute('aria-expanded', 'true');
+      };
+
+      collegeInput.addEventListener('input', renderColleges);
+      collegeInput.addEventListener('focus', renderColleges);
+      collegeInput.addEventListener('blur', () => setTimeout(closeCollegeList, 140));
+    }
+  };
+
+  const showSuccess = (name: string) => {
+    if (formParticipant) formParticipant.hidden = true;
+    if (formCollege) formCollege.hidden = true;
+    if (tabsBar) tabsBar.hidden = true;
+    if (successPanel && successTitle) {
+      const firstName = name.trim().split(/\s+/)[0];
+      if (firstName) {
+        successTitle.textContent = `Thank You for Applying, ${firstName}`;
+      }
+      successPanel.hidden = false;
+      const mobileSticky = document.getElementById('mobile-sticky');
+      if (mobileSticky) mobileSticky.classList.remove('is-visible');
+      successPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      successTitle.focus({ preventScroll: true });
+    }
+  };
+
+  const handleSubmit = (form: HTMLFormElement, mode: 'participant' | 'college') => {
+    wireFormBehaviors(form);
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const submitBtn = form.querySelector('.submit-btn') as HTMLButtonElement | null;
+      if (!submitBtn || submitBtn.disabled) return;
+      form.querySelectorAll('.is-invalid').forEach((el) => setFieldError(el, null));
+      const formErr = form.querySelector('[data-form-error]') as HTMLElement | null;
+      const phoneField = form.querySelector('[data-phone-field]') as HTMLElement | null;
+      const phoneInput = phoneField?.querySelector('input') as HTMLInputElement | null;
+      const emailField = form.querySelector('[data-email-field]') as HTMLElement | null;
+      const emailInput = emailField?.querySelector('input') as HTMLInputElement | null;
+
+      if (formErr) formErr.textContent = '';
+
+      let customErr = false;
+      if (phoneInput && !MOBILE_RE.test(phoneInput.value.trim())) {
+        setFieldError(phoneField, 'Enter a valid 10-digit Indian mobile number.');
+        customErr = true;
+      }
+      if (emailInput && !EMAIL_RE.test(emailInput.value.trim())) {
+        setFieldError(emailField, 'Enter a valid email address (e.g. name@domain.com).');
+        customErr = true;
+      }
+
+      if (customErr || !form.checkValidity()) {
+        if (!customErr) form.reportValidity();
+        form.querySelector('.is-invalid')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const raw = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      if (raw.website) {
+        showSuccess(mode === 'participant' ? raw.fullName : raw.pocName);
+        return;
+      }
+
+      const now = new Date();
+      const istDate = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kolkata',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+      }).format(now);
+      const istTime = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      }).format(now);
+      const submittedAt = `${istDate}, ${istTime} IST`;
+
+      const sheetPayload =
+        mode === 'participant'
+          ? {
+              formType: 'participant',
+              submittedAt,
+              fullName: raw.fullName,
+              age: raw.age,
+              mobile: `'+91 ${raw.mobile}`,
+              email: raw.email,
+              city: raw.city,
+              state: raw.state,
+              organisation: raw.organisation,
+              graduationYear: raw.graduationYear,
+              educationField: raw.educationField,
+            }
+          : {
+              formType: 'college',
+              submittedAt,
+              collegeName: raw.collegeName,
+              city: raw.city,
+              state: raw.state,
+              email: raw.email,
+              pocName: raw.pocName,
+              pocContact: `'+91 ${raw.pocContact}`,
+            };
+
+      const originalText = submitBtn?.textContent ?? 'Submit';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting…';
+      }
+
+      const SHEET_WEBAPP_URL =
+        'https://script.google.com/macros/s/AKfycbzgAL9pr0UKZHf04q_Amv3WNVShOA8zLuoIGD70J82Z9nkahW2F7E9h5X3CnCvy8O8g/exec';
+
+      try {
+        await fetch(SHEET_WEBAPP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'content-type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(sheetPayload),
+        });
+        showSuccess(mode === 'participant' ? raw.fullName : raw.pocName);
+        return;
+      } catch {
+        if (formErr) {
+          formErr.textContent = 'Unable to submit right now. Please check your connection and try again.';
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      }
+    });
+  };
+
+  if (formParticipant) handleSubmit(formParticipant, 'participant');
+  if (formCollege) handleSubmit(formCollege, 'college');
+
+  if (shareBtn && shareStatus) {
+    shareBtn.addEventListener('click', async () => {
+      const url = window.location.origin + window.location.pathname;
+      try {
+        if (navigator.share) {
+          await navigator.share({
+            title: document.title,
+            text: 'The Art of Living International Internship Programme: Applications Open for January 2027.',
+            url,
+          });
+          return;
+        }
+        await navigator.clipboard.writeText(url);
+        shareStatus.textContent = 'Link copied to clipboard.';
+      } catch {
+        shareStatus.textContent = url;
+      }
+    });
+  }
+</script>
+
+<style>
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.25rem, 3.5vw, 2.25rem);
+    box-shadow: var(--shadow-card);
+  }
+
+  .form-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.375rem;
+    padding: 0.25rem;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 1.5rem;
+  }
+
+  .form-tab {
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .form-tab.is-active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(23, 32, 28, 0.08);
+  }
+
+  .app-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    animation: tabEnter 280ms var(--ease-out) both;
+  }
+
+  @keyframes tabEnter {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .app-form[hidden] {
+    display: none;
+  }
+
+  .form-head {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+  }
+
+  .form-head h2 {
+    font-size: 1.5rem;
+  }
+
+  .form-head p {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--ink-secondary);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  .group {
+    margin: 0;
+    padding: 1.125rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .group legend {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+    padding: 0 0.375rem;
+  }
+
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  @media (min-width: 600px) {
+    .field-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .field--full {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    position: relative;
+  }
+
+  .field__label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .field__label abbr,
+  .consent abbr {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  input[type='text'],
+  input[type='email'],
+  input[type='tel'],
+  input[type='number'],
+  input:not([type]),
+  select {
+    width: 100%;
+    height: 48px;
+    min-height: 48px;
+    padding: 0 0.875rem;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--ink);
+    background-color: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    box-sizing: border-box;
+    transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  select {
+    padding: 0 0.875rem;
+    line-height: 46px;
+    background-color: var(--surface);
+    cursor: pointer;
+  }
+
+  input:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .phone-wrap {
+    display: flex;
+    align-items: stretch;
+    height: 48px;
+    min-height: 48px;
+    background-color: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .phone-wrap:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .phone-prefix {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-secondary);
+    background: var(--surface-muted);
+    border-right: 1px solid var(--border-strong);
+    flex-shrink: 0;
+    user-select: none;
+  }
+
+  .phone-wrap input {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    height: 100%;
+    min-height: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .city-list {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 30;
+    margin: 0;
+    padding: 0.25rem;
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-card);
+    max-height: 220px;
+    overflow-y: auto;
+  }
+
+  :global(.city-list__item) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5625rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+
+  :global(.city-list__item:hover) {
+    background: var(--accent-soft);
+  }
+
+  :global(.city-list__name) {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  :global(.city-list__state) {
+    font-size: 0.75rem;
+    color: var(--ink-secondary);
+  }
+
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+    cursor: pointer;
+  }
+
+  .consent input {
+    width: 20px;
+    height: 20px;
+    min-height: 0;
+    margin-top: 2px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .consent a {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .is-invalid input,
+  .is-invalid select,
+  .is-invalid .phone-wrap {
+    border-color: var(--danger);
+    background-color: var(--danger-soft);
+  }
+
+  .is-invalid::after {
+    content: attr(data-err);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--danger);
+  }
+
+  .form-error {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--danger);
+    min-height: 1.25em;
+  }
+
+  .submit-btn {
+    width: 100%;
+    min-height: 52px;
+    font-size: 1rem;
+  }
+
+  .submit-btn:disabled,
+  .submit-btn:disabled:hover {
+    background: var(--border-strong);
+    border-color: var(--border-strong);
+    color: var(--ink-secondary);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .success-panel {
+    padding: 1rem 0.25rem;
+  }
+
+  .success-panel__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--forest-soft);
+    color: var(--forest);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+
+  .success-panel h2 {
+    font-size: 1.75rem;
+  }
+
+  .success-panel__lede {
+    margin-top: 0.5rem;
+    color: var(--ink-secondary);
+  }
+
+  .next-steps {
+    list-style: none;
+    margin: 1.75rem 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .next-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+  }
+
+  .next-steps__num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .next-steps__num.is-done {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: #ffffff;
+  }
+
+  .next-steps strong {
+    display: block;
+    font-size: 0.9375rem;
+    color: var(--ink);
+  }
+
+  .next-steps span {
+    font-size: 0.875rem;
+    color: var(--ink-secondary);
+  }
+
+  .success-panel__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .share-status {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--forest);
+  }
+</style>

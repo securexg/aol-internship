@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy · Art of Living International Internship Programme"
+  showStickyCta={false}
+>
+  <section class="privacy">
+    <div class="wrap privacy__inner">
+      <a href="/" class="back-link">← Back to Internship Programme</a>
+      <h1>Privacy Policy</h1>
+      <p class="privacy__note">
+        We collect the details you enter in the internship application to review your application and contact you regarding your candidacy.
+      </p>
+      <p>
+        Only authorized members of The Art of Living internship team can access your submission. We do not sell, rent, or distribute your personal information to third parties.
+      </p>
+      <p>
+        If you would like your application details updated or deleted, please contact The Art of Living internship team using the contact details provided in your confirmation correspondence.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .privacy {
+    padding-block: clamp(3rem, 7vw, 5rem);
+  }
+
+  .privacy__inner {
+    max-width: 720px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    text-decoration: underline;
+  }
+
+  .privacy h1 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    margin-bottom: 1.25rem;
+  }
+
+  .privacy p {
+    margin-top: 1rem;
+    color: var(--ink-secondary);
+    line-height: 1.7;
+  }
+
+  .privacy__note {
+    font-size: 1.0625rem;
+    color: var(--ink) !important;
+  }
+</style>

@@ -1,0 +1,1127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ApplicationForm from '../components/ApplicationForm.astro';
+import PhotoSlider from '../components/PhotoSlider.astro';
+
+const facts = [
+  { label: 'Cohort Launch', value: 'January 2027' },
+  { label: 'Location', value: 'Art of Living International Centers' },
+  { label: 'Format', value: 'Full-Time Residential' },
+  { label: 'Duration', value: '2 Weeks – 6 Months (Flexible)' },
+  { label: 'Eligibility', value: 'Ages 18+ · Students, Graduates & Professionals' },
+  { label: 'Credential', value: 'Official Programme Certification' },
+];
+
+const outcomes = [
+  {
+    title: 'Applied Leadership & Execution',
+    detail: 'Collaborate with experienced teams across technology, media, events, wellness, and operations.',
+  },
+  {
+    title: 'Meaningful Social Impact',
+    detail: 'Contribute directly to large-scale humanitarian, education, and community initiatives.',
+  },
+  {
+    title: 'Vedic Wisdom & Personal Growth',
+    detail: 'Explore ancient scriptures, chanting, and meditation within an immersive residential campus.',
+  },
+  {
+    title: 'Global Cohort & Certification',
+    detail: 'Work alongside peers from around the world and graduate with an official Art of Living certificate.',
+  },
+];
+
+const tracks = [
+  'Social Impact & Service',
+  'Leadership & Facilitation',
+  'Vedic Chants & Scriptures',
+  'Media & Storytelling',
+  'Technology & Digital',
+  'Events & Operations',
+  'Wellness & Yoga',
+];
+
+const dailyRhythm = [
+  {
+    period: 'Morning',
+    title: 'Meditation, Yoga & Clarity',
+    detail: 'Begin the day with guided breathwork, yoga, and quiet reflection in open campus pavilions before project work starts.',
+  },
+  {
+    period: 'Daytime',
+    title: 'Structured Project Contribution',
+    detail: 'Work alongside mentors and fellow interns on active initiatives across your chosen track with regular reviews.',
+  },
+  {
+    period: 'Evening',
+    title: 'Wisdom Sessions & Community',
+    detail: 'Attend evening satsangs, Vedic chanting sessions, and cross-cultural dialogues with participants from around the world.',
+  },
+];
+
+const stats = [
+  { value: '1981', count: 1981, suffix: '', label: 'Year Founded by Gurudev Sri Sri Ravi Shankar' },
+  { value: '180+', count: 180, suffix: '+', label: 'Countries with Active Programmes' },
+  { value: '7', count: 7, suffix: '', label: 'Specialized Internship Tracks' },
+  { value: 'Jan 2027', label: 'Next Residential Cohort Launch' },
+];
+
+const faqs = [
+  {
+    q: 'Who is eligible to apply for this internship?',
+    a: 'Anyone aged 18 or above (including college students, recent graduates, and working professionals taking a structured sabbatical) is eligible to apply.',
+  },
+  {
+    q: 'Is the internship residential, and what about accommodation?',
+    a: 'Yes, it is a full-time residential programme hosted at The Art of Living International Centers. Accommodation and sattvic meals on campus are coordinated upon selection.',
+  },
+  {
+    q: 'Can I choose my duration between 2 weeks and 6 months?',
+    a: 'Yes. You can indicate your preferred duration (2 weeks, 1 month, 3 months, 6 months, or flexible) in the application form, and placements are aligned with your academic or work calendar.',
+  },
+  {
+    q: 'Do I receive a certificate upon completion?',
+    a: 'Yes. Every intern who completes their committed tenure receives an official Art of Living International Internship Programme certification.',
+  },
+];
+---
+
+<BaseLayout>
+  <section class="hero" id="hero-section">
+    <div class="wrap">
+      <div class="hero__grid">
+        <div class="hero__copy fade-up">
+          <h1>International Internship Programme</h1>
+          <p class="hero__lede">
+            Step away from your regular routine for a structured residential internship at The Art of Living International Centers. Launching January 2027 for college students, recent graduates, and young professionals.
+          </p>
+          <div class="hero__actions">
+            <a href="#apply" class="btn btn--primary">Apply for 2027 Cohort</a>
+            <a href="#overview" class="hero__link">Programme Overview ↓</a>
+          </div>
+        </div>
+
+        <figure class="hero__photo fade-up-delay">
+          <img
+            src="/images/aol-center-mantap.jpg"
+            alt="Vishalakshi Mantap at The Art of Living International Center in Bengaluru"
+            width="1200"
+            height="750"
+            loading="eager"
+            data-parallax
+          />
+          <figcaption>Vishalakshi Mantap, The Art of Living International Center, Bengaluru</figcaption>
+        </figure>
+      </div>
+
+      <aside class="fact-sheet fade-up-delay" aria-label="Programme Summary">
+        <div class="fact-sheet__head">
+          <h2>Programme Summary</h2>
+          <span class="status-pill">Applications Open</span>
+        </div>
+        <dl class="fact-sheet__list">
+          {
+            facts.map((item) => (
+              <div class="fact-sheet__row">
+                <dt>{item.label}</dt>
+                <dd class="tabular">{item.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="stats-band" aria-label="Institutional Reach">
+    <div class="wrap stats-grid" data-stagger>
+      {
+        stats.map((s) => (
+          <div class="stat-item" data-reveal>
+            <span
+              class="stat-item__val tabular"
+              data-count={s.count}
+              data-suffix={s.suffix}
+            >
+              {s.value}
+            </span>
+            <span class="stat-item__label">{s.label}</span>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="overview" id="overview">
+    <div class="wrap overview__grid">
+      <div class="overview__outcomes">
+        <div data-reveal>
+          <h2>A Purpose-Driven Residential Experience</h2>
+          <p class="overview__intro">
+            Designed for individuals aged 18 and above seeking a structured sabbatical to build practical skills, contribute to real initiatives, and deepen personal clarity.
+          </p>
+        </div>
+
+        <ul class="outcome-list" data-stagger>
+          {
+            outcomes.map((item, idx) => (
+              <li class="outcome-list__item" data-reveal>
+                <span class="outcome-list__num tabular" aria-hidden="true">
+                  0{idx + 1}
+                </span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.detail}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="eligibility-box" data-reveal>
+          <h4>Who Should Apply</h4>
+          <p>
+            Open to <strong>college students</strong>, <strong>recent graduates</strong>, and <strong>working professionals</strong> (18+) ready for an immersive residential commitment.
+          </p>
+        </div>
+      </div>
+
+      <div class="overview__tracks">
+        <figure class="campus-figure" data-reveal="scale">
+          <img
+            src="/images/aol-program-session.jpg"
+            alt="Participants engaged in an interactive Art of Living programme session"
+            width="1200"
+            height="750"
+            loading="lazy"
+            data-parallax
+          />
+          <figcaption>Interactive learning and leadership sessions at The Art of Living</figcaption>
+        </figure>
+
+        <div class="tracks-panel" data-reveal>
+          <h3>Available Focus Tracks</h3>
+          <p class="tracks-panel__sub">
+            Select your primary area of interest in the application below. Placements are matched to your skills and cohort needs.
+          </p>
+          <ul class="tracks-list" data-stagger>
+            {
+              tracks.map((track) => (
+                <li data-reveal>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path
+                      d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span>{track}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rhythm" id="campus-life">
+    <div class="wrap">
+      <div class="rhythm__header" data-reveal>
+        <div>
+          <h2>Life at the International Center</h2>
+          <p>
+            A balanced daily rhythm that combines focused project execution with personal stillness, learning, and global fellowship.
+          </p>
+        </div>
+      </div>
+
+      <div class="rhythm__grid">
+        <figure class="rhythm__photo" data-reveal="scale">
+          <img
+            src="/images/bangalore-ashram-mantap.jpg"
+            alt="Vishalakshi Mantap and gardens at The Art of Living International Center, Bengaluru"
+            width="1200"
+            height="750"
+            loading="lazy"
+            data-parallax
+          />
+          <figcaption>The Art of Living International Center campus, Bengaluru (bangaloreashram.org)</figcaption>
+        </figure>
+
+        <div class="rhythm__cards" data-stagger>
+          {
+            dailyRhythm.map((item) => (
+              <article class="rhythm__card" data-reveal="right">
+                <span class="rhythm__period">{item.period}</span>
+                <h3>{item.title}</h3>
+                <p>{item.detail}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PhotoSlider />
+
+  <section class="mentorship" id="mentorship">
+    <div class="wrap">
+      <div class="mentorship__head" data-reveal>
+        <h2>Mentorship &amp; Certification</h2>
+        <p>Structured guidance and formal recognition built for university credit, career growth, and institutional accountability.</p>
+      </div>
+
+      <div class="mentorship__grid" data-stagger>
+        <article class="mentorship__card" data-reveal>
+          <span class="mentorship__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 10C12.0711 10 13.75 8.32107 13.75 6.25C13.75 4.17893 12.0711 2.5 10 2.5C7.92893 2.5 6.25 4.17893 6.25 6.25C6.25 8.32107 7.92893 10 10 10Z" stroke="currentColor" stroke-width="1.5" />
+              <path d="M3.75 17.5C3.75 14.7386 6.54822 12.5 10 12.5C13.4518 12.5 16.25 14.7386 16.25 17.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </span>
+          <h3>Dedicated Project Mentor</h3>
+          <p>Every intern is paired with an experienced project lead for clear deliverables, weekly feedback, and practical guidance.</p>
+        </article>
+
+        <article class="mentorship__card" data-reveal>
+          <span class="mentorship__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.5" />
+              <path d="M7 9.5L9 11.5L13.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <h3>Structured Skill Reviews</h3>
+          <p>Participate in regular cohort reviews, leadership workshops, and cross-functional teamwork across active initiatives.</p>
+        </article>
+
+        <article class="mentorship__card" data-reveal>
+          <span class="mentorship__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 2.5L12.1 6.7L16.75 7.4L13.38 10.7L14.17 15.3L10 13.1L5.83 15.3L6.62 10.7L3.25 7.4L7.9 6.7L10 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <h3>Official Certification</h3>
+          <p>Graduate with an official Art of Living International Internship Programme certificate and completion record.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap faq__grid">
+      <div class="faq__intro" data-reveal>
+        <h2>Frequently Asked Questions</h2>
+        <p>Key details about eligibility, campus stay, and duration before you apply.</p>
+      </div>
+
+      <div class="faq__list" data-stagger>
+        {
+          faqs.map((item) => (
+            <details class="faq__item" data-reveal>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="apply-section" id="apply">
+    <div class="wrap apply-section__grid">
+      <div class="apply-section__aside" data-reveal>
+        <h2>Submit Your Application</h2>
+        <p class="apply-section__lede">
+          Complete the form to apply for the January 2027 cohort. It takes about three to five minutes.
+        </p>
+
+        <ol class="process-list" data-stagger>
+          <li data-reveal>
+            <strong>1. Submit Application</strong>
+            <span>Share your contact details, academic or professional background, and preferred track.</span>
+          </li>
+          <li data-reveal>
+            <strong>2. Committee Review</strong>
+            <span>Our internship team reviews every submission individually.</span>
+          </li>
+          <li data-reveal>
+            <strong>3. Direct Outreach</strong>
+            <span>Shortlisted candidates are contacted via email and mobile phone.</span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="apply-section__form" data-reveal="scale">
+        <ApplicationForm />
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section" id="about">
+    <div class="wrap about-section__grid">
+      <figure class="about-section__photo" data-reveal="scale">
+        <img
+          src="/images/gurudev-portrait.jpg"
+          alt="Gurudev Sri Sri Ravi Shankar, Founder of The Art of Living"
+          width="900"
+          height="600"
+          loading="lazy"
+          data-parallax
+        />
+        <figcaption>Gurudev Sri Sri Ravi Shankar, Founder of The Art of Living</figcaption>
+      </figure>
+
+      <div class="about-section__content" data-reveal>
+        <div class="about-block">
+          <h2>About The Art of Living &amp; Founder</h2>
+          <p>
+            Founded in 1981 by <strong>Gurudev Sri Sri Ravi Shankar</strong>, The Art of Living is a non-profit, educational, and humanitarian organization operating in over 180 countries, dedicated to stress-free living, human values, and service initiatives.
+          </p>
+        </div>
+
+        <div class="about-block">
+          <h3>The International Centers</h3>
+          <p>
+            Set amidst serene natural surroundings, including the flagship International Center in Bengaluru, the campuses unite meditation, Vedic wisdom, sustainable living, and large-scale social impact projects, offering interns a grounded residential setting to learn and contribute.
+          </p>
+        </div>
+
+        <div class="about-section__cta">
+          <a href="#apply" class="btn btn--primary">Apply for January 2027 Cohort</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.5rem, 3.5vw, 3rem);
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .hero__grid {
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+  }
+
+  .hero__copy h1 {
+    font-size: clamp(2.125rem, 4.5vw, 3.375rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .hero__lede {
+    margin-top: 1.125rem;
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+    line-height: 1.65;
+    color: var(--ink-secondary);
+    max-width: 54ch;
+  }
+
+  .hero__actions {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.875rem;
+  }
+
+  .hero__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.5rem 0.25rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--border-strong);
+    transition: color 160ms ease, text-decoration-color 160ms ease;
+  }
+
+  .hero__link:hover {
+    color: var(--ink);
+    text-decoration-color: var(--ink);
+  }
+
+  @media (min-width: 480px) {
+    .hero__actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+    }
+  }
+
+  .hero__photo,
+  .campus-figure,
+  .rhythm__photo,
+  .about-section__photo {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .hero__photo img,
+  .campus-figure img,
+  .rhythm__photo img,
+  .about-section__photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    max-height: 230px;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (min-width: 640px) {
+    .hero__photo img,
+    .campus-figure img,
+    .rhythm__photo img,
+    .about-section__photo img {
+      max-height: 330px;
+    }
+  }
+
+  .hero__photo figcaption,
+  .campus-figure figcaption,
+  .rhythm__photo figcaption,
+  .about-section__photo figcaption {
+    position: relative;
+    z-index: 2;
+    padding: 0.875rem 1.125rem;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--ink-secondary);
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .campus-figure {
+    margin-bottom: 1.25rem;
+  }
+
+  /* Fact Sheet Card (Full-width structured bar below Hero row) */
+  .fact-sheet {
+    margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.125rem, 2.5vw, 1.5rem) clamp(1.25rem, 3vw, 1.75rem);
+    box-shadow: var(--shadow-card);
+  }
+
+  .fact-sheet__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.875rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .fact-sheet__head h2 {
+    font-size: 1.25rem;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--forest);
+    background: var(--forest-soft);
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .status-pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--forest);
+  }
+
+  .fact-sheet__list {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem 1.5rem;
+    padding-top: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .fact-sheet__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .fact-sheet__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .fact-sheet__row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  @media (min-width: 1000px) {
+    .fact-sheet__row:nth-last-child(-n + 3) {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+  }
+
+  .fact-sheet__row dt {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-tertiary);
+  }
+
+  .fact-sheet__row dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Institutional Stats Band */
+  .stats-band {
+    background: var(--surface-muted);
+    border-bottom: 1px solid var(--border);
+    padding-block: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .stats-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .stat-item__val {
+    font-family: var(--font-display);
+    font-size: clamp(1.625rem, 3vw, 2.25rem);
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+
+  .stat-item__label {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--ink-secondary);
+  }
+
+  /* Overview */
+  .overview {
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .overview__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .overview__grid {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+  }
+
+  .overview__outcomes h2,
+  .rhythm__header h2,
+  .faq__intro h2,
+  .apply-section__aside h2 {
+    font-size: clamp(1.75rem, 3.2vw, 2.375rem);
+  }
+
+  .overview__intro {
+    margin-top: 0.875rem;
+    color: var(--ink-secondary);
+    max-width: 58ch;
+  }
+
+  .outcome-list {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .outcome-list__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .outcome-list__num {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--accent);
+    flex-shrink: 0;
+    line-height: 1.4;
+  }
+
+  .outcome-list__item h3 {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .outcome-list__item p {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+    color: var(--ink-secondary);
+  }
+
+  /* Tracks Panel */
+  .tracks-panel {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.375rem, 3vw, 2rem);
+  }
+
+  .tracks-panel h3 {
+    font-size: 1.375rem;
+  }
+
+  .tracks-panel__sub {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    color: var(--ink-secondary);
+  }
+
+  .tracks-list {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.625rem;
+  }
+
+  @media (min-width: 560px) {
+    .tracks-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .tracks-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink);
+    padding: 0.5625rem 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+  }
+
+  .tracks-list li:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: 0 6px 14px -6px rgba(23, 32, 28, 0.1);
+  }
+
+  .tracks-list svg {
+    color: var(--forest);
+    flex-shrink: 0;
+  }
+
+  .eligibility-box {
+    margin-top: 1.75rem;
+    padding: 1.125rem 1.25rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .eligibility-box h4 {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-secondary);
+  }
+
+  .eligibility-box p {
+    margin-top: 0.375rem;
+    font-size: 0.9375rem;
+    color: var(--ink-secondary);
+  }
+
+  /* Daily Rhythm Section */
+  .rhythm {
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .rhythm__header p {
+    margin-top: 0.75rem;
+    color: var(--ink-secondary);
+    max-width: 60ch;
+  }
+
+  .rhythm__grid {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .rhythm__grid {
+      grid-template-columns: 0.95fr 1.05fr;
+    }
+  }
+
+  .rhythm__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .rhythm__card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.375rem;
+    transition: transform 240ms var(--ease-out), border-color 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
+  }
+
+  .rhythm__card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-card);
+  }
+
+  .rhythm__period {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.375rem;
+  }
+
+  .rhythm__card h3 {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .rhythm__card p {
+    margin-top: 0.375rem;
+    font-size: 0.9375rem;
+    color: var(--ink-secondary);
+  }
+
+  /* Mentorship & Certification Strip */
+  .mentorship {
+    padding-block: clamp(3rem, 6vw, 4.75rem);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mentorship__head h2 {
+    font-size: clamp(1.75rem, 3.2vw, 2.375rem);
+  }
+
+  .mentorship__head p {
+    margin-top: 0.625rem;
+    color: var(--ink-secondary);
+    max-width: 60ch;
+  }
+
+  .mentorship__grid {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .mentorship__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .mentorship__card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.375rem;
+    transition: transform 220ms var(--ease-out), border-color 220ms ease, box-shadow 220ms ease;
+  }
+
+  .mentorship__card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-card);
+  }
+
+  .mentorship__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+
+  .mentorship__card h3 {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .mentorship__card p {
+    margin-top: 0.375rem;
+    font-size: 0.9375rem;
+    color: var(--ink-secondary);
+  }
+
+  /* FAQ Section */
+  .faq {
+    padding-block: clamp(3rem, 6vw, 5rem);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .faq__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .faq__grid {
+      grid-template-columns: 0.75fr 1.25fr;
+    }
+  }
+
+  .faq__intro p {
+    margin-top: 0.75rem;
+    color: var(--ink-secondary);
+  }
+
+  .faq__list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border);
+  }
+
+  .faq__item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .faq__item summary {
+    padding: 1.125rem 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__item summary::after {
+    content: "+";
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--ink-secondary);
+    flex-shrink: 0;
+  }
+
+  .faq__item[open] summary::after {
+    content: "−";
+  }
+
+  .faq__item p {
+    padding-bottom: 1.25rem;
+    font-size: 0.9375rem;
+    color: var(--ink-secondary);
+    line-height: 1.65;
+    max-width: 65ch;
+  }
+
+  /* Apply Section */
+  .apply-section {
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+  }
+
+  .apply-section__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  @media (min-width: 960px) {
+    .apply-section__grid {
+      grid-template-columns: 0.72fr 1.28fr;
+    }
+    .apply-section__aside {
+      position: sticky;
+      top: 96px;
+    }
+  }
+
+  .apply-section__lede {
+    margin-top: 0.75rem;
+    color: var(--ink-secondary);
+  }
+
+  .process-list {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .process-list li {
+    padding-left: 1rem;
+    border-left: 1px solid var(--border-strong);
+  }
+
+  .process-list strong {
+    display: block;
+    font-size: 0.9375rem;
+    color: var(--ink);
+  }
+
+  .process-list span {
+    display: block;
+    margin-top: 0.125rem;
+    font-size: 0.875rem;
+    color: var(--ink-secondary);
+  }
+
+  /* About Foundation & Founder Section (Above Footer) */
+  .about-section {
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+    background: var(--surface-muted);
+    border-top: 1px solid var(--border);
+  }
+
+  .about-section__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.75rem, 4vw, 3rem);
+    align-items: center;
+  }
+
+  @media (min-width: 860px) {
+    .about-section__grid {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+  }
+
+  .about-section__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .about-block h2 {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    margin-bottom: 0.625rem;
+  }
+
+  .about-block h3 {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+    margin-bottom: 0.5rem;
+  }
+
+  .about-block p {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+  }
+
+  .about-block strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .about-section__cta {
+    padding-top: 0.25rem;
+  }
+</style>
